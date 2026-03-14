@@ -15,6 +15,7 @@ export class CreateUserDto {
   name: string;
   @IsEmail()
   email: string;
+  @IsString()
   phoneNumber: string;
 }
 
@@ -24,5 +25,6 @@ export class UpdateUserDto {
   name?: string;
   @IsEmail()
   email: string;
+  @IsString()
   phoneNumber?: string;
 }

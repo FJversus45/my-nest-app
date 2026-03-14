@@ -6,10 +6,18 @@ import { AuthModule } from './auth/auth.module';
 import { APP_INTERCEPTOR } from '@nestjs/core';
 import { ResponseInterceptor } from './common/interceptors/response.interceptors';
 import { LoggingMiddleware } from './common/middleware/logging.middleware';
-import { PrismaModule } from './prisma/prisma.module';
+import { CacheModule } from '@nestjs/cache-manager';
 
 @Module({
-  imports: [UsersModule, AuthModule, PrismaModule],
+  imports: [
+    CacheModule.register({
+      isGlobal: true,
+      ttl: 600,
+      max: 100,
+    }),
+    UsersModule,
+    AuthModule,
+  ],
   controllers: [AppController],
   providers: [
     AppService,

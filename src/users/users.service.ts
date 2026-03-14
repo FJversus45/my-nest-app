@@ -32,6 +32,7 @@ export class UsersService {
         phoneNumber: phoneNumber,
       },
     });
+    return user;
   }
   async deleteUser(email: string) {
     const user = await this.prisma.user.delete({
@@ -39,5 +40,6 @@ export class UsersService {
         email: email,
       },
     });
+    return user;
   }
 }

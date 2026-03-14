@@ -16,7 +16,7 @@ export class UsersController {
   }
 
   @Get('getuser')
-  async getUser(@Body() email: string) {
+  async getUser(@Body('email') email: string) {
     return await this.usersService.getUser(email);
   }
 
@@ -30,7 +30,7 @@ export class UsersController {
   }
 
   @Delete('deleteUser')
-  async deleteUser(@Body() email: string) {
+  async deleteUser(@Body('email') email: string) {
     return await this.usersService.deleteUser(email);
   }
   // crud = create, read, update, delete

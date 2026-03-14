@@ -14,6 +14,7 @@ import { AuthService } from './auth.service';
 import { CreateUserDto } from './dto/createuser.dto';
 import { MockGuard } from './guards/mock.guard';
 import { url } from 'inspector';
+import { JwtAuthGuard } from './guards/jwt-auth.guard';
 
 @Controller('auth')
 export class AuthController {
@@ -43,7 +44,7 @@ export class AuthController {
     return this.authService.createUser(user.name, user.email);
   }
 
-  @UseGuards(MockGuard)
+  @UseGuards(JwtAuthGuard)
   @Post('uploadvideo')
   uploadVideo(@Req() req) {
     return {
